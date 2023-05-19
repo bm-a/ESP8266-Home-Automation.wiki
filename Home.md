@@ -1,45 +1,72 @@
-# **ESP8266 Home Automation Wiki**
+wiki:
+NOTE --> I MADE THIS CODE USING GENERIC ESP8266 IN MIND
+PLEASE CHOOSE YOUR BOARD BEFORE PROCEEDING.
+## Introduction
+This is an Arduino sketch for an ESP8266-based device that controls relays and provides a web interface for managing them. It includes features such as logging, NTP time synchronization, Wi-Fi configuration, hotspot settings, and OTA firmware updates.
 
-Welcome to the ESP8266 Home Automation project wiki! This guide provides information on setting up and using the home automation system using an ESP8266 device.
+## Getting Started
+To use this code, you'll need an ESP8266-based device and the Arduino IDE. Follow these steps to get started:
 
-## Overview
-The ESP8266 Home Automation system is designed to control relays, monitor manual switches, and perform various tasks such as pinging Google.com, maintaining a hotspot, and logging system events. The web interface allows users to toggle relays, change WiFi credentials, manage the hotspot, and view logs. Additionally, an authentication webpage provides separate access levels for administrators and users. 
-Note -> I am using a wifi that requires a login page and also disconnects if there is internet activity for 15 minutes hence I have set pinging to Google.com
+1. Install the Arduino IDE from the official website.
+2. Connect your ESP8266 device to your computer.
+3. Open the Arduino IDE and navigate to "File" -> "Preferences".
+4. In the "Additional Boards Manager URLs" field, add the following URL: `http://arduino.esp8266.com/stable/package_esp8266com_index.json`.
+5. Click "OK" to save the preferences.
+6. Go to "Tools" -> "Board" -> "Boards Manager".
+7. Search for "esp8266" and install the "esp8266" board package.
+8. Select your ESP8266 board from the "Tools" -> "Board" menu.
+9. Install the required libraries listed in the code.
+10. Copy the code from the provided sketch and paste it into a new Arduino sketch.
+11. Modify the Wi-Fi and network settings according to your setup.
+12. Upload the sketch to your ESP8266 device.
 
-## Setup Guide
-Follow the steps below to set up the ESP8266 Home Automation system:
+## Code Explanation
+The code consists of several components and functionalities. Let's go through them:
 
-1. **Hardware Requirements**: Gather the necessary hardware components, including the ESP8266 device, relays, and manual switches.
-2. **Wiring Instructions**: Connect the relays to pins 1, 2, 3, and 4, and wire the manual switches to pins 5, 6, 7, and 8.
-Change the gpio pins according to your requirements this is just a sample
-3. **Firmware Installation**: Flash the firmware onto the ESP8266 device.
-Using Arduino IDE
+1. Libraries
+   - The code uses various libraries to enable specific functionalities, such as Wi-Fi connectivity, HTTP requests, web server implementation, time synchronization, file system handling, and OTA updates.
 
-## Usage Instructions
-Once the system is set up, you can use the ESP8266 Home Automation system as follows:
+2. Pin Definitions
+   - The pin definitions section specifies the pin numbers for the relays and switches connected to the ESP8266 device.
 
-1. **Accessing the Web Interface**: Open the web interface on a device connected to the same network as the ESP8266 device.
-YOU WILL GET THE IP IN THE SERIAL MONITOR
-2. **Toggling Relays**: Use the web interface to toggle the relays on and off.
-3. **Changing WiFi Credentials**: Change the WiFi credentials through the web interface to connect the ESP8266 to your desired network.
-4. **Hotspot Configuration**: Configure the hotspot settings through the web interface.
-YOU CAN COMMENT OUT THSI PART IF YOU ONLY NEED WIFI SUPPORT 
-5. **WiFi Hostel Login Page**: Access the WiFi Hostel login page within the web interface by navigating to [http://192.168.1.1:8090/httpclient.html](http://192.168.1.1:8090/httpclient.html).
-6. **Viewing Logs**: Logs are stored in a container on the web page, accessible to the administrator (username: REPLACE WITH YOUR USERNAME). Logs contain information about relay toggles, WiFi password changes, and user logins.
+3. Wi-Fi and Network Settings
+   - This section contains the configuration for connecting to a Wi-Fi network and setting up a hotspot network.
 
-## Troubleshooting
-If you encounter any issues during the setup or usage of the ESP8266 Home Automation system, refer to the following troubleshooting tips and error messages for assistance.
+4. NTP Settings
+   - The NTP settings define the NTP server to synchronize time with and the interval at which to update the time.
 
-## Contributing
-We welcome contributions to the ESP8266 Home Automation project. If you encounter bugs or have feature requests, please follow the guidelines below:
+5. Log File Settings
+   - This section includes settings related to the log file, such as the filename and the maximum age of log entries to keep.
 
-- **Bug Reports**: Submit detailed bug reports, including steps to reproduce the issue.
-- **Feature Requests**: Suggest new features or improvements for consideration. I WOULD LOVE TO READ ABOUT ANY NEW IDEAS
-- **Pull Requests**: Contribute to the project by submitting pull requests.
+6. Web Server Settings
+   - Here, you can configure the web server settings, including the port number, admin and user access credentials.
 
-## License
-The ESP8266 Home Automation project is released under the [LICENSE](link-to-license-file) license. Please review the license for more information.
+7. Variables
+   - The code defines various variables used throughout the sketch, including instances of libraries, timestamps, and an NTP client.
 
-Feel free to explore and utilize the ESP8266 Home Automation system. For further assistance or questions, please refer to the project documentation or contact the project maintainers.
+8. Helper Functions
+   - These functions assist in performing specific tasks, such as toggling the state of a relay, deleting old log entries, and writing log entries.
 
-Happy home automating!
+9. Web Server Handlers
+   - This section defines functions that handle specific web server requests, such as toggling relays, handling Wi-Fi configuration, displaying logs, and handling unknown URLs.
+
+10. OTA Update Handlers
+    - The OTA update handlers handle firmware upload and restart requests for OTA updates.
+
+11. `setup` Function
+    - The `setup` function initializes the necessary components, such as the file system, Wi-Fi connection, NTP client, relay and switch pins, web server, and OTA updates. It also deletes old log entries.
+
+12. `loop` Function
+    - The `loop` function continuously runs and handles web server requests, OTA updates, NTP time updates, and checks the state of switches for logging purposes.
+
+Make sure to read through the code comments and fill in any required information or customization according to your specific needs.
+
+## Usage
+After uploading the code to your ESP8266 device and connecting it to power, you can access the
+
+ web interface by navigating to the IP address of the device in a web browser. From the web interface, you can toggle the state of relays, view and clear logs, configure Wi-Fi settings, and perform OTA firmware updates.
+
+Remember to handle the device with caution, especially when working with high voltage relays.
+
+## Conclusion
+This Arduino sketch provides a basic framework for controlling relays and managing them through a web interface using an ESP8266-based device. It can be customized and extended to suit your specific requirements. Feel free to explore the code and add additional functionality as needed.
